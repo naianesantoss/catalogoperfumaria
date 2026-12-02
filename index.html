@@ -3,58 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Naiane Santos — Catálogo de Beleza</title>
-<meta name="description" content="Perfumes, kits e cuidados originais do Grupo Boticário com pronta entrega na região de Florianópolis. Escolha no catálogo e peça pelo WhatsApp.">
+<meta name="description" content="Perfumes, kits e cuidados originais do Grupo Boticário com pronta entrega na região. Escolha no catálogo e peça pelo WhatsApp.">
 <meta name="theme-color" content="#C48B9F">
-
-<!-- ===================== ÍCONE DA ABA =====================
-     Use aqui o nome EXATO do arquivo que você subiu no repositório.
-     Se ele se chama logo.png, troque as 4 ocorrências de "favicon.png"
-     (3 links abaixo + 2 <img> no corpo). -->
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="shortcut icon" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-
-<!-- ============ PRÉVIA DO LINK NO WHATSAPP ============ -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Naiane Santos · Catálogo de Beleza">
 <meta property="og:title" content="Naiane Santos — Catálogo de Beleza">
-<meta property="og:description" content="Perfumes, kits e cuidados originais do Grupo Boticário. Pronta entrega na região de Florianópolis — peça pelo WhatsApp.">
+<meta property="og:description" content="Perfumes, kits e cuidados originais do Grupo Boticário. Pronta entrega na região — peça pelo WhatsApp.">
 <meta property="og:url" content="https://naianesantoss.github.io/catalogoperfumaria/">
-<meta property="og:image" content="https://naianesantoss.github.io/catalogoperfumaria/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://naianesantoss.github.io/catalogoperfumaria/favicon.png">
 <meta property="og:image:alt" content="Logo Naiane Santos">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary">
-
 <style>
 :root{
-  --rose:#C48B9F;
-  --rose-dark:#A9707F;
-  --gold:#C9A227;
-  --green:#007E78;
-  --offwhite:#FBF6F7;
-  --ink:#2B2B2B;
-  --line:#E9CFD6;
+  --rose:#C48B9F;--rose-dark:#A9707F;--gold:#C9A227;--green:#007E78;
+  --offwhite:#FBF6F7;--ink:#2B2B2B;--muted:#7A7A7A;--line:#E9CFD6;
 }
 *{box-sizing:border-box;}
-body{
-  margin:0;
-  background:var(--offwhite);
-  color:var(--ink);
-  font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--offwhite);color:var(--ink);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;}
 h1,h2,h3{font-size:inherit;font-weight:inherit;margin:0;}
 a{color:inherit;text-decoration:none;}
 button{font:inherit;}
 img{max-width:100%;display:block;}
-[hidden]{display:none !important;}
-
-/* ---------- utilidades ---------- */
+[hidden]{display:none!important;}
 .container{max-width:1100px;margin:0 auto;padding:0 20px;}
 .text-center{text-align:center;}
 .muted{color:#6B6B6B;}
@@ -62,7 +38,6 @@ img{max-width:100%;display:block;}
 .font-semibold{font-weight:600;}
 .text-xs{font-size:.78rem;}
 .text-sm{font-size:.9rem;}
-.text-base{font-size:1rem;}
 .m-0{margin:0;}
 .mt-1{margin-top:4px;}
 .mt-2{margin-top:8px;}
@@ -79,153 +54,84 @@ img{max-width:100%;display:block;}
 .gap-3{gap:12px;}
 .gap-4{gap:16px;}
 .cols-3{display:grid;grid-template-columns:1fr;gap:16px;}
-@media (min-width:720px){ .cols-3{grid-template-columns:repeat(3,minmax(0,1fr));} }
-
-/* ---------- splash de abertura ---------- */
-#splash{
-  position:fixed;inset:0;z-index:100;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  background:var(--offwhite);
-  transition:opacity .45s ease, visibility .45s ease;
-  animation:splash-off .45s ease 1.6s forwards;
-}
-#splash img{
-  width:104px;height:104px;border-radius:50%;
-  box-shadow:0 10px 26px rgba(169,112,127,.28);
-  animation:splash-pulse 1.4s ease-in-out infinite;
-}
+@media (min-width:720px){.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}}
+/* splash */
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--offwhite);transition:opacity .45s ease,visibility .45s ease;animation:splash-off .45s ease 1.6s forwards;}
+#splash img{width:104px;height:104px;border-radius:50%;box-shadow:0 10px 26px rgba(169,112,127,.28);animation:splash-pulse 1.4s ease-in-out infinite;}
 #splash .nome{font-size:.85rem;color:var(--rose-dark);letter-spacing:.28em;}
 #splash .sub{font-size:.7rem;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;}
 #splash.off{opacity:0;visibility:hidden;animation:none;}
 @keyframes splash-pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(.94);opacity:.65;}}
 @keyframes splash-off{to{opacity:0;visibility:hidden;}}
-@media (prefers-reduced-motion:reduce){
-  #splash{display:none;}
-  #splash img{animation:none;}
-}
-
-/* ---------- cabeçalho ---------- */
-.sticky-head{
-  position:sticky;top:0;z-index:50;
-  background:rgba(255,255,255,.9);
-  backdrop-filter:blur(10px);
-  box-shadow:0 2px 14px rgba(169,112,127,.12);
-}
+@media (prefers-reduced-motion:reduce){#splash{display:none;}#splash img{animation:none;}}
+/* cabeçalho */
+.sticky-head{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);box-shadow:0 2px 14px rgba(169,112,127,.12);}
 .marca{display:flex;align-items:center;gap:12px;}
-.marca img{
-  width:44px;height:44px;border-radius:50%;flex-shrink:0;
-  box-shadow:0 3px 10px rgba(169,112,127,.25);
-}
+.marca img{width:44px;height:44px;border-radius:50%;flex-shrink:0;box-shadow:0 3px 10px rgba(169,112,127,.25);}
 .marca strong{display:block;font-size:.85rem;font-weight:600;color:var(--rose-dark);}
 .marca small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
-
-/* ---------- botões ---------- */
-.pill-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  border-radius:9999px;padding:10px 20px;
-  font-weight:600;font-size:.95rem;
-  border:1px solid var(--line);background:#FFF;color:var(--rose-dark);
-  cursor:pointer;transition:all .2s ease;min-height:44px;text-decoration:none;
-}
+/* botões */
+.pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9999px;padding:10px 20px;font-weight:600;font-size:.95rem;border:1px solid var(--line);background:#FFF;color:var(--rose-dark);cursor:pointer;transition:all .2s ease;min-height:44px;text-decoration:none;}
 .pill-btn:hover{border-color:var(--rose);background:#fdf3f6;}
 .pill-btn[aria-pressed="true"],.pill-btn.primary{background:var(--rose);color:#FFF;border-color:var(--rose);}
 .pill-btn.primary:hover{background:var(--rose-dark);}
-.pill-btn:focus-visible,.wa-btn:focus-visible,.head-link:focus-visible,.marca:focus-visible{
-  outline:3px solid var(--green);outline-offset:2px;
-}
-
-/* ---------- hero ---------- */
-.hero{background:linear-gradient(160deg,#F3DDE4 0%,var(--offwhite) 75%);position:relative;overflow:hidden;}
+.pill-btn:focus-visible,.wa-btn:focus-visible,.head-link:focus-visible,.marca:focus-visible{outline:3px solid var(--green);outline-offset:2px;}
+/* hero */
+.hero{background:linear-gradient(160deg,#F3DDE4 0%,var(--offwhite) 75%);}
 .gold-line{height:3px;width:120px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:2px;}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:.75rem;font-weight:600;padding:4px 12px;border-radius:9999px;
-  background:rgba(196,139,159,.14);color:var(--rose-dark);
-}
-
-/* ---------- selos ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:4px 12px;border-radius:9999px;background:rgba(196,139,159,.14);color:var(--rose-dark);}
+/* selos */
 .seal-strip{border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);background:#FFF;}
 .seal{display:flex;align-items:center;gap:8px;color:var(--rose-dark);font-size:.9rem;font-weight:600;}
 .seal::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;}
-
-/* ---------- cards de produto ---------- */
+/* grade */
 .grid-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
-@media (min-width:768px){ .grid-products{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;} }
-@media (min-width:1024px){ .grid-products{grid-template-columns:repeat(4,minmax(0,1fr));} }
-
-.product-card{
-  background:#FFF;border-radius:18px;
-  box-shadow:0 4px 16px rgba(169,112,127,.10);
-  transition:transform .25s ease, box-shadow .25s ease;
-  display:flex;flex-direction:column;overflow:hidden;position:relative;
-}
+@media (min-width:768px){.grid-products{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}}
+@media (min-width:1024px){.grid-products{grid-template-columns:repeat(4,minmax(0,1fr));}}
+/* card */
+.product-card{background:#FFF;border-radius:18px;box-shadow:0 4px 16px rgba(169,112,127,.10);transition:transform .25s ease,box-shadow .25s ease;display:flex;flex-direction:column;overflow:hidden;position:relative;}
 .product-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(169,112,127,.20);}
 .product-card.hidden{display:none;}
-.img-wrap{
-  background:var(--offwhite);margin:12px;border-radius:14px;aspect-ratio:1/1;
-  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
-}
+.img-wrap{background:var(--offwhite);margin:12px;border-radius:14px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
 .img-wrap img{width:88%;height:88%;object-fit:contain;transition:transform .3s ease;}
 .product-card:hover .img-wrap img{transform:scale(1.04);}
-.fallback{
-  position:absolute;inset:0;display:none;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,var(--rose) 0%,var(--gold) 100%);
-  color:#FFF;font-family:Georgia,'Times New Roman',serif;
-  letter-spacing:.15em;text-transform:uppercase;font-size:.85rem;text-align:center;padding:12px;
-}
-.gold-badge{
-  position:absolute;top:10px;left:10px;z-index:2;
-  background:var(--gold);color:var(--ink);
-  font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:9999px;
-}
+.fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--rose) 0%,var(--gold) 100%);color:#FFF;font-family:Georgia,'Times New Roman',serif;letter-spacing:.15em;text-transform:uppercase;font-size:.85rem;text-align:center;padding:12px;}
+.badge-stack{position:absolute;top:8px;left:8px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
+.badge{font-size:.6rem;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:9999px;text-transform:uppercase;white-space:nowrap;line-height:1.3;}
+.badge-pronta{background:var(--green);color:#FFF;}
+.badge-encomenda{background:#FFF;border:1px solid var(--rose);color:var(--rose-dark);}
+.badge-ultimas{background:var(--rose-dark);color:#FFF;}
+.gold-badge{position:absolute;top:8px;right:8px;z-index:2;background:var(--gold);color:var(--ink);font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:9999px;}
 .card-body{padding:4px 16px 16px;display:flex;flex-direction:column;flex:1;}
 .brand{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);font-weight:700;}
-.pname{font-size:.95rem;font-weight:500;color:var(--ink);margin:4px 0 8px;line-height:1.35;}
+.pname{font-size:.95rem;font-weight:500;color:var(--ink);margin:4px 0 8px;line-height:1.35;min-height:3.85em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
 .old-price{font-size:.8rem;color:#7A7A7A;text-decoration:line-through;min-height:1.1em;}
 .sale-price{font-size:1.35rem;font-weight:700;color:var(--rose-dark);margin-bottom:12px;}
-.wa-btn{
-  margin-top:auto;width:100%;background:var(--rose);color:#FFF;border:none;border-radius:9999px;
-  padding:12px;font-weight:600;font-size:.95rem;cursor:pointer;min-height:48px;transition:background .2s ease;
-}
+.wa-btn{margin-top:auto;width:100%;background:var(--rose);color:#FFF;border:none;border-radius:9999px;padding:12px;font-weight:600;font-size:.95rem;cursor:pointer;min-height:48px;transition:background .2s ease;text-align:center;display:flex;align-items:center;justify-content:center;}
 .wa-btn:hover{background:var(--rose-dark);}
-
-/* ---------- filtros ---------- */
-.filter-bar{position:sticky;top:70px;z-index:40;background:rgba(251,246,247,.95);backdrop-filter:blur(8px);padding:12px 0;}
+/* filtros */
+.filter-bar{position:sticky;top:68px;z-index:40;background:rgba(251,246,247,.96);backdrop-filter:blur(8px);padding:12px 0;}
 .toggle-wrap{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
 .toggle-wrap::-webkit-scrollbar{display:none;}
-.toggle-wrap .pill-btn{flex-shrink:0;}
-
-/* ---------- como funciona / destaque ---------- */
-.step-circle{
-  width:64px;height:64px;border-radius:50%;
-  background:linear-gradient(135deg,var(--rose),var(--rose-dark));
-  color:#FFF;display:flex;align-items:center;justify-content:center;
-  font-family:Georgia,serif;font-size:1.5rem;font-weight:700;
-  margin:0 auto 12px;box-shadow:0 6px 16px rgba(169,112,127,.3);
-}
-.highlight-block{
-  background:linear-gradient(135deg,var(--rose) 0%,var(--rose-dark) 100%);
-  color:#FFF;border-radius:24px;padding:40px 24px;text-align:center;
-  box-shadow:0 14px 36px rgba(169,112,127,.3);
-}
-.highlight-block .muted-light{color:rgba(255,255,255,.88);}
-
-/* ---------- rodapé ---------- */
+.toggle-wrap .pill-btn{flex-shrink:0;padding:8px 16px;font-size:.88rem;min-height:40px;}
+/* passos e destaque */
+.step-circle{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#FFF;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:1.5rem;font-weight:700;margin:0 auto 12px;box-shadow:0 6px 16px rgba(169,112,127,.3);}
+.highlight-block{background:linear-gradient(135deg,var(--rose) 0%,var(--rose-dark) 100%);color:#FFF;border-radius:24px;padding:40px 24px;text-align:center;box-shadow:0 14px 36px rgba(169,112,127,.3);}
+.muted-light{color:rgba(255,255,255,.88);}
+/* rodapé */
 .shell-footer{padding:24px 0 40px;color:var(--muted);font-size:.78rem;}
-
-@media print{ .sticky-head,.filter-bar,.wa-btn,.pill-btn,#splash{display:none !important;} }
+#produtos{scroll-margin-top:130px;}
+@media print{.sticky-head,.filter-bar,.wa-btn,.pill-btn,#splash{display:none!important;}}
 </style>
 </head>
 <body>
 
-<!-- ================= SPLASH DE ABERTURA ================= -->
 <div id="splash" aria-hidden="true">
   <img src="favicon.png" alt="">
   <span class="nome serif">Naiane Santos</span>
   <span class="sub">Catálogo de Beleza</span>
 </div>
 
-<!-- ================= CABEÇALHO ================= -->
 <header class="sticky-head">
   <div class="container row between p-3">
     <a class="marca" href="#produtos" aria-label="Naiane Santos — Catálogo de Beleza">
@@ -235,11 +141,10 @@ img{max-width:100%;display:block;}
         <small>Revendedora · O Boticário</small>
       </span>
     </a>
-    <a class="pill-btn primary" href="https://wa.me/5548991929001" target="_blank" rel="noopener" id="headWa">Falar no WhatsApp</a>
+    <a class="pill-btn primary" href="https://wa.me/5548991929001" target="_blank" rel="noopener">Falar no WhatsApp</a>
   </div>
 </header>
 
-<!-- ================= HERO ================= -->
 <section class="hero">
   <div class="container text-center p-6" style="padding-top:56px;padding-bottom:56px;">
     <span class="eyebrow">Catálogo exclusivo · Grupo Boticário</span>
@@ -254,7 +159,6 @@ img{max-width:100%;display:block;}
   </div>
 </section>
 
-<!-- ================= SELOS ================= -->
 <section class="seal-strip">
   <div class="container p-4">
     <div class="cols-3 gap-4">
@@ -265,7 +169,6 @@ img{max-width:100%;display:block;}
   </div>
 </section>
 
-<!-- ================= PRODUTOS ================= -->
 <main class="container p-4" id="produtos" style="padding-top:28px;">
   <div class="text-center mb-4">
     <h2 class="serif" style="font-size:1.3rem;color:#A9707F;">Catálogo</h2>
@@ -274,20 +177,26 @@ img{max-width:100%;display:block;}
 
   <div class="filter-bar">
     <div class="toggle-wrap" role="group" aria-label="Filtrar por categoria">
-      <button class="pill-btn" aria-pressed="true" data-filter="all">Todos</button>
-      <button class="pill-btn" aria-pressed="false" data-filter="Perfumaria Feminina">Perfumaria Feminina</button>
-      <button class="pill-btn" aria-pressed="false" data-filter="Perfumaria Masculina">Perfumaria Masculina</button>
+      <button class="pill-btn" aria-pressed="true" data-filter="Todos">Todos</button>
       <button class="pill-btn" aria-pressed="false" data-filter="Kits">Kits</button>
-      <button class="pill-btn" aria-pressed="false" data-filter="Corpo &amp; Cabelo">Corpo &amp; Cabelo</button>
+      <button class="pill-btn" aria-pressed="false" data-filter="Feminino">Feminino</button>
+      <button class="pill-btn" aria-pressed="false" data-filter="Masculino">Masculino</button>
+      <button class="pill-btn" aria-pressed="false" data-filter="Cabelos">Cabelos</button>
+      <button class="pill-btn" aria-pressed="false" data-filter="Corpo &amp; Banho">Corpo &amp; Banho</button>
+      <button class="pill-btn" aria-pressed="false" data-filter="Maquiagem">Maquiagem</button>
+      <button class="pill-btn" aria-pressed="false" data-filter="Skincare">Skincare</button>
     </div>
-    <p class="text-xs muted mt-2" id="countLabel">Mostrando 18 produtos</p>
+    <div class="toggle-wrap mt-2" role="group" aria-label="Filtrar por disponibilidade">
+      <button class="pill-btn" aria-pressed="true" data-disp="Todos">Todos</button>
+      <button class="pill-btn" aria-pressed="false" data-disp="pronta">Pronta entrega</button>
+      <button class="pill-btn" aria-pressed="false" data-disp="encomenda">Sob encomenda</button>
+    </div>
+    <p class="text-xs muted mt-2" id="countLabel" role="status">Mostrando 79 produtos</p>
   </div>
 
-  <!-- Os cards são criados pelo JavaScript, a partir da lista PRODUCTS -->
   <div class="grid-products mt-3" id="grid"></div>
 </main>
 
-<!-- ================= COMO FUNCIONA ================= -->
 <section class="container p-6" style="padding-top:40px;padding-bottom:40px;">
   <div class="text-center mb-6">
     <h2 class="serif" style="font-size:1.3rem;color:#A9707F;">Como funciona</h2>
@@ -296,36 +205,34 @@ img{max-width:100%;display:block;}
   <div class="cols-3 gap-4 text-center">
     <div class="p-4">
       <div class="step-circle">1</div>
-      <h3 class="font-semibold text-base">Escolha seus produtos</h3>
-      <p class="muted text-sm mt-1">Navegue pelo catálogo e escolha o que combina com você.</p>
+      <h3 class="font-semibold text-sm">Escolha seus produtos</h3>
+      <p class="muted text-sm mt-1">Navegue pelo catálogo e veja o que está pronto para entrega.</p>
     </div>
     <div class="p-4">
       <div class="step-circle">2</div>
-      <h3 class="font-semibold text-base">Me chame no WhatsApp</h3>
-      <p class="muted text-sm mt-1">Toque no botão do produto e envio a mensagem pronta.</p>
+      <h3 class="font-semibold text-sm">Me chame no WhatsApp</h3>
+      <p class="muted text-sm mt-1">Toque no botão do produto e a mensagem já vem pronta.</p>
     </div>
     <div class="p-4">
       <div class="step-circle">3</div>
-      <h3 class="font-semibold text-base">Receba em casa ou retire comigo</h3>
-      <p class="muted text-sm mt-1">Entrega rápida na região ou retirada combinada.</p>
+      <h3 class="font-semibold text-sm">Receba em casa ou retire</h3>
+      <p class="muted text-sm mt-1">Entrega na região ou retirada combinada.</p>
     </div>
   </div>
 </section>
 
-<!-- ================= DESTAQUE WHATSAPP ================= -->
 <section class="container p-4" style="padding-bottom:32px;">
   <div class="highlight-block">
     <h2 class="serif" style="font-size:1.5rem;color:#FFFFFF;">Peça pelo WhatsApp</h2>
     <p class="font-semibold mt-3" style="font-size:1.1rem;">Naiane Santos · Revendedora</p>
     <p class="mt-1" style="font-size:1.5rem;font-weight:700;">(48) 99192-9001</p>
-    <p class="muted-light mt-3 text-sm">Pronta entrega</p>
+    <p class="muted-light mt-3 text-sm">Pronta entrega na região — combino a entrega com você.</p>
     <div class="mt-4">
       <a class="pill-btn" style="background:#FFFFFF;color:#A9707F;border-color:#FFFFFF;" href="https://wa.me/5548991929001" target="_blank" rel="noopener">Abrir conversa no WhatsApp</a>
     </div>
   </div>
 </section>
 
-<!-- ================= RODAPÉ ================= -->
 <footer class="shell-footer text-center container p-4" style="border-top:1px solid #F0E3E7;">
   <p class="m-0">Preços sujeitos a alteração conforme disponibilidade de estoque. Produtos originais Grupo Boticário. Imagens ilustrativas.</p>
   <p class="mt-2 m-0">Naiane Santos · Revendedora · (48) 99192-9001</p>
@@ -333,64 +240,139 @@ img{max-width:100%;display:block;}
 
 <script>
 // ============================================================
-// ÚNICO LUGAR ONDE SE TROCA O NÚMERO DO WHATSAPP:
-// Altere a constante WA_NUMBER abaixo (somente dígitos, com DDI 55).
-// Os links fixos do cabeçalho, hero e destaque também usam 5548991929001:
-// troque-os no HTML caso o número mude.
+// TROQUE O NÚMERO DO WHATSAPP AQUI (somente dígitos, com DDI 55).
 // ============================================================
 const WA_NUMBER = "5548991929001";
 
-// Fotos: o site tenta nesta ordem -> pasta local "img/" -> CDN do Boticário -> selo da marca.
-// Se você subir as fotos no repositório, use o padrão img/48136GG.jpg (mesmo SKU do produto).
+// Fotos: tenta a pasta local "img/" -> CDN do Boticário -> selo da marca.
+// Nomeie os arquivos como img/{SKU}GG.jpg (ex.: img/94661GG.jpg).
 const FOTO_LOCAL = "img/";
 const FOTO_CDN = "https://sgi.e-boticario.com.br/Paginas/Imagens/Produtos/";
 
-const PRODUCTS = [
-  { sku: "48136", marca: "FLORATTA", nome: "Floratta Flores Secretas Desodorante Colônia 75ml", cheio: "R$ 174,90", venda: "R$ 86,91", desconto: "-50%", categoria: "Perfumaria Feminina" },
-  { sku: "82689", marca: "EGEO", nome: "Egeo Choc Desodorante Colônia 90ml", cheio: "R$ 164,90", venda: "R$ 99,90", desconto: "-39%", categoria: "Perfumaria Feminina" },
-  { sku: "50022", marca: "HER CODE", nome: "Her Code Eau de Parfum 50ml", cheio: null, venda: "R$ 208,89", desconto: null, categoria: "Perfumaria Feminina" },
-  { sku: "85165", marca: "O.U.I", nome: "O.U.I Mon Amie 037 Eau de Parfum Feminino 75ml", cheio: null, venda: "R$ 334,00", desconto: null, categoria: "Perfumaria Feminina" },
-  { sku: "48303", marca: "FLORATTA", nome: "Floratta Red Desodorante Colônia 75ml", cheio: null, venda: "R$ 126,91", desconto: null, categoria: "Perfumaria Feminina" },
-  { sku: "82688", marca: "EGEO", nome: "Egeo Dolce Desodorante Colônia 90ml", cheio: null, venda: "R$ 122,90", desconto: null, categoria: "Perfumaria Feminina" },
-  { sku: "49766", marca: "UOMINI", nome: "Uomini Black Desodorante Colônia 100ml", cheio: null, venda: "R$ 209,90", desconto: "Melhor preço", categoria: "Perfumaria Masculina" },
-  { sku: "90513", marca: "MALBEC", nome: "Malbec Desodorante Colônia 100ml", cheio: "R$ 219,90", venda: "R$ 199,89", desconto: "-9%", categoria: "Perfumaria Masculina" },
-  { sku: "87842", marca: "THE BLEND", nome: "The Blend Amber Saffron Eau de Parfum 100ml", cheio: null, venda: "R$ 329,91", desconto: "Premium", categoria: "Perfumaria Masculina" },
-  { sku: "47950", marca: "ZAAD", nome: "Zaad Eau de Parfum 95ml", cheio: null, venda: "R$ 296,89", desconto: null, categoria: "Perfumaria Masculina" },
-  { sku: "74438", marca: "ARBO", nome: "Arbo Desodorante Colônia 100ml", cheio: null, venda: "R$ 141,40", desconto: null, categoria: "Perfumaria Masculina" },
-  { sku: "86893", marca: "SIÀGE", nome: "Kit Siàge Mini Hair Plastia", cheio: null, venda: "R$ 46,90", desconto: "Presente", categoria: "Kits" },
-  { sku: "10000630", marca: "CUIDE-SE BEM", nome: "Combo Cuide-se Bem Suspiros de Amor 03", cheio: "R$ 195,76", venda: "R$ 139,84", desconto: "-29%", categoria: "Kits" },
-  { sku: "51581", marca: "FLORATTA", nome: "Body Spray Desodorante Floratta Simple Love 100ml", cheio: null, venda: "R$ 37,90", desconto: null, categoria: "Corpo & Cabelo" },
-  { sku: "55105", marca: "CUIDE-SE BEM", nome: "Creme de Pentear Seiva de Babosa Cuide-se Bem Feira 200ml", cheio: null, venda: "R$ 29,90", desconto: null, categoria: "Corpo & Cabelo" },
-  { sku: "89693", marca: "MATCH", nome: "Shampoo Match Escudo de Hidratação 300ml", cheio: null, venda: "R$ 34,90", desconto: null, categoria: "Corpo & Cabelo" },
-  { sku: "58978", marca: "NATIVA SPA", nome: "Loção Nutritiva Desodorante Nativa Spa Uva Merlot 400ml", cheio: null, venda: "R$ 69,90", desconto: null, categoria: "Corpo & Cabelo" },
-  { sku: "57046", marca: "CUIDE-SE BEM", nome: "Creme Esfoliante Intenso Cuide-se Bem Doçura na Pessegueira 200g", cheio: null, venda: "R$ 59,90", desconto: null, categoria: "Corpo & Cabelo" }
+const PRODUTOS = [
+  /* KITS */
+  {sku:"94661",marca:"O Boticário",nome:"Kit Presente Natal Magnific Rouge Camélia (2 itens)",categoria:"Kits",preco:159.90,precoCheio:null,pronta:true,ultimas:false},
+  {sku:"94663",marca:"Eudora",nome:"Kit Presente Natal Niina Secrets Make (3 itens)",categoria:"Kits",preco:144.90,precoCheio:null,pronta:true,ultimas:false},
+  {sku:"94667",marca:"Eudora",nome:"Kit Presente Natal Kiss Me Cabernet (2 itens)",categoria:"Kits",preco:119.90,precoCheio:null,pronta:true,ultimas:true},
+  {sku:"94670",marca:"Eudora",nome:"Kit Presente Natal Impression For Man (2 itens)",categoria:"Kits",preco:79.90,precoCheio:null,pronta:true,ultimas:true},
+  {sku:"98407",marca:"Instance",nome:"Combo Instance Pitaya Natal 2026",categoria:"Kits",preco:99.90,precoCheio:134.98,pronta:true,ultimas:false},
+  {sku:"97360",marca:"Instance",nome:"Combo Instance Maracujá Natal 2026",categoria:"Kits",preco:99.90,precoCheio:134.98,pronta:false,ultimas:false},
+  {sku:"97362",marca:"Instance",nome:"Combo Instance Frutas Vermelhas Natal 2026",categoria:"Kits",preco:44.90,precoCheio:47.98,pronta:true,ultimas:true},
+  {sku:"94136",marca:"Her Code",nome:"Kit Presente Natal Her Code (2 itens) 2026",categoria:"Kits",preco:299.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"94142",marca:"Liz",nome:"Kit Presente Natal Liz (3 itens)",categoria:"Kits",preco:219.90,precoCheio:null,pronta:false,ultimas:true},
+  {sku:"97365",marca:"La Victorie",nome:"Combo La Victorie Intense Natal 2026",categoria:"Kits",preco:279.90,precoCheio:null,pronta:false,ultimas:false},
+  /* FEMININO */
+  {sku:"86902",marca:"Eudora",nome:"Eudora Noir Eau de Parfum 75ml",categoria:"Feminino",preco:159.90,precoCheio:null,pronta:true,ultimas:false},
+  {sku:"89642",marca:"Eudora",nome:"Eudora Absolu Eau de Parfum 75ml",categoria:"Feminino",preco:179.90,precoCheio:null,pronta:true,ultimas:false},
+  {sku:"87014",marca:"Eudora",nome:"Eudora Rouge Eau de Parfum 75ml",categoria:"Feminino",preco:171.90,precoCheio:null,pronta:true,ultimas:false},
+  {sku:"88716",marca:"Eudora",nome:"Eudora Magnific Pink Peônia Desodorante Colônia 75ml",categoria:"Feminino",preco:99.89,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"87453",marca:"Lyra",nome:"Lyra Desodorante Colônia 75ml",categoria:"Feminino",preco:129.91,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"87380",marca:"Lyra",nome:"Lyra Happy Desodorante Colônia 75ml",categoria:"Feminino",preco:144.89,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"59012",marca:"Diva",nome:"Diva Suprema Desodorante Colônia 100ml",categoria:"Feminino",preco:119.91,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"85899",marca:"Eudora",nome:"Eudora Pulse Intense Desodorante Colônia 100ml",categoria:"Feminino",preco:74.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"88748",marca:"Kiss Me",nome:"Kiss Me Again Desodorante Colônia 50ml",categoria:"Feminino",preco:74.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"57550",marca:"Velvet",nome:"Velvet Inspire Desodorante Colônia 100ml",categoria:"Feminino",preco:85.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"94060",marca:"Velvet",nome:"Eudora Velvet Divine Desodorante Colônia 100ml",categoria:"Feminino",preco:85.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"87517",marca:"Velvet",nome:"Eudora Velvet Confident Desodorante Colônia 100ml",categoria:"Feminino",preco:104.89,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"89767",marca:"Velvet",nome:"Eudora Velvet Soul Desodorante Colônia 100ml",categoria:"Feminino",preco:79.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"53138",marca:"Imensi",nome:"Imensi Infinite Desodorante Colônia 100ml",categoria:"Feminino",preco:129.90,precoCheio:null,pronta:false,ultimas:false},
+  /* MASCULINO */
+  {sku:"58845",marca:"Club 6",nome:"Club 6 Spotlight Desodorante Colônia 95ml",categoria:"Masculino",preco:119.89,precoCheio:null,pronta:true,ultimas:false},
+  {sku:"87938",marca:"Club 6",nome:"Club 6 Prestige Eau de Parfum 95ml",categoria:"Masculino",preco:139.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"87293",marca:"Club 6",nome:"Club 6 Desodorante Colônia 95ml",categoria:"Masculino",preco:124.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"49579",marca:"Impression",nome:"Impression In Black Eau de Parfum 100ml",categoria:"Masculino",preco:182.89,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"78620",marca:"Pulse",nome:"Pulse Desodorante Colônia 100ml",categoria:"Masculino",preco:69.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"58056",marca:"Pulse",nome:"Pulse Power Desodorante Colônia 100ml",categoria:"Masculino",preco:65.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"92219",marca:"Volpe",nome:"Volpe Desodorante Colônia 100ml",categoria:"Masculino",preco:144.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"57597",marca:"Eudora H",nome:"Eudora H Marine Desodorante Colônia 100ml",categoria:"Masculino",preco:79.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"94053",marca:"Eudora H",nome:"Eudora H Ready Desodorante Colônia 100ml",categoria:"Masculino",preco:99.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"50112",marca:"Eudora H",nome:"Eudora H Refresh Desodorante Colônia 100ml",categoria:"Masculino",preco:99.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"55366",marca:"Arbo",nome:"Arbo Atlântica Desodorante Colônia 100ml",categoria:"Masculino",preco:141.89,precoCheio:null,pronta:false,ultimas:false},
+  /* CABELOS */
+  {sku:"55764",marca:"Siàge",nome:"Kit Cronograma Capilar Acelerado Siàge Pro Cronology (3 itens)",categoria:"Cabelos",preco:89.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"53506",marca:"Siàge",nome:"Máscara Capilar Siàge Acelera o Crescimento 250g",categoria:"Cabelos",preco:49.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"49696",marca:"Siàge",nome:"Condicionador Siàge Acelera o Crescimento 200ml",categoria:"Cabelos",preco:39.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"49726",marca:"Siàge",nome:"Shampoo Siàge Acelera o Crescimento 250ml",categoria:"Cabelos",preco:39.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"55803",marca:"Siàge",nome:"Condicionador Siàge Resgate Imediato 200ml",categoria:"Cabelos",preco:52.99,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"49699",marca:"Siàge",nome:"Condicionador Siàge Liso Intenso 200ml",categoria:"Cabelos",preco:29.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"47176",marca:"Siàge",nome:"Condicionador Siàge Glow Expert 200ml",categoria:"Cabelos",preco:38.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"30302",marca:"Siàge",nome:"Condicionador Siàge Hidratação Micelar 200ml",categoria:"Cabelos",preco:52.99,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"88917",marca:"Siàge",nome:"Máscara de Blindagem Siàge Nutri Diamond 250g",categoria:"Cabelos",preco:62.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"87559",marca:"Siàge",nome:"Máscara Capilar Siàge Volume Imediato 250g",categoria:"Cabelos",preco:62.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"53521",marca:"Siàge",nome:"Máscara Capilar Siàge Reconstrói os Fios 250g",categoria:"Cabelos",preco:62.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"94401",marca:"Siàge",nome:"Óleo Nutritivo Siàge Nutri Diamond 60ml",categoria:"Cabelos",preco:67.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"87950",marca:"Siàge",nome:"Sérum Pró-Volume Siàge Volume Imediato 100ml",categoria:"Cabelos",preco:59.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"86875",marca:"Siàge",nome:"Supreme Oil Siàge Nutri Rosé 60ml",categoria:"Cabelos",preco:69.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"88641",marca:"Siàge",nome:"Óleo em Creme Siàge Nutri Acid Complex 30ml",categoria:"Cabelos",preco:25.99,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"58310",marca:"Siàge",nome:"Creme para Pentear Definição Siàge Pro Cronology Curvas 300ml",categoria:"Cabelos",preco:39.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"88918",marca:"Siàge",nome:"Bruma Impermeabilizante Siàge Nutri Diamond 100ml",categoria:"Cabelos",preco:69.99,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"82825",marca:"Match",nome:"Condicionador Hidratante Match Loiro Reparado 280ml",categoria:"Cabelos",preco:35.17,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"50207",marca:"Malbec",nome:"Tônico Capilar Malbec Club Antiqueda 100ml",categoria:"Cabelos",preco:69.90,precoCheio:null,pronta:false,ultimas:false},
+  /* CORPO & BANHO */
+  {sku:"52384",marca:"Instance",nome:"Instance Cereja e Amêndoas Creme Hidratante Corporal 400ml",categoria:"Corpo & Banho",preco:44.90,precoCheio:null,pronta:true,ultimas:false},
+  {sku:"47818",marca:"Instance",nome:"Desodorante Antitranspirante Aerossol Sem Cheiro Instance 150ml",categoria:"Corpo & Banho",preco:17.90,precoCheio:null,pronta:true,ultimas:false},
+  {sku:"85369",marca:"Instance",nome:"Sabonete Vegetal em Barra Perfumado Instance Frutas Vermelhas 4x80g",categoria:"Corpo & Banho",preco:29.90,precoCheio:null,pronta:true,ultimas:false},
+  {sku:"87127",marca:"Instance",nome:"Refil Creme Hidratante Instance Frutas Vermelhas 350ml",categoria:"Corpo & Banho",preco:37.90,precoCheio:null,pronta:true,ultimas:false},
+  {sku:"87284",marca:"Cuide-se Bem",nome:"Body Splash Desodorante Colônia Cuide-se Bem Doçura na Pessegura 200ml",categoria:"Corpo & Banho",preco:75.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"52374",marca:"Instance",nome:"Kit Sabonetes em Barra Vegetal Perfumado Instance Karité 4x80g",categoria:"Corpo & Banho",preco:32.99,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"51092",marca:"Instance",nome:"Refil Creme Hidratante Instance Maracujá 350ml",categoria:"Corpo & Banho",preco:49.99,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"87128",marca:"Instance",nome:"Creme Hidratante Desodorante Corporal Instance Frutas Vermelhas 180ml",categoria:"Corpo & Banho",preco:28.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"87126",marca:"Instance",nome:"Creme Hidratante Desodorante Corporal Instance Frutas Vermelhas 400ml",categoria:"Corpo & Banho",preco:48.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"86225",marca:"Instance",nome:"Creme Hidratante Desodorante Corporal Instance Baunilha Intensa 400ml",categoria:"Corpo & Banho",preco:48.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"90984",marca:"Instance",nome:"Creme Desodorante Hidratante Corporal Instance Pink Pitaya 400ml",categoria:"Corpo & Banho",preco:44.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"59065",marca:"Instance",nome:"Creme Hidratante Desodorante Corporal Instance Rosa Absoluta 350ml",categoria:"Corpo & Banho",preco:49.99,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"51088",marca:"Instance",nome:"Refil Creme Hidratante Instance Karité 350ml",categoria:"Corpo & Banho",preco:49.99,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"51087",marca:"Instance",nome:"Refil Creme Hidratante Instance Frutas Vermelhas 350ml",categoria:"Corpo & Banho",preco:49.99,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"87759",marca:"Instance",nome:"Body Splash Desodorante Colônia Instance Baunilha 200ml",categoria:"Corpo & Banho",preco:62.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"87767",marca:"Instance",nome:"Spray Perfumado Desodorante Colônia Instance Frutas Vermelhas 200ml",categoria:"Corpo & Banho",preco:62.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"89715",marca:"Eudora",nome:"Body Spray Desodorante Eudora Absolu 100ml",categoria:"Corpo & Banho",preco:41.90,precoCheio:null,pronta:false,ultimas:false},
+  /* MAQUIAGEM */
+  {sku:"51276",marca:"Make B.",nome:"Base Líquida Make B. Glycolic TX Cor 230 30g",categoria:"Maquiagem",preco:86.91,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"51280",marca:"Make B.",nome:"Base Líquida Make B. Glycolic TX Cor 220 30g",categoria:"Maquiagem",preco:86.91,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"51274",marca:"Make B.",nome:"Base Líquida Make B. Glycolic TX Cor 270 30g",categoria:"Maquiagem",preco:86.91,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"51282",marca:"Make B.",nome:"Base Líquida Make B. Glycolic TX Cor 330 30g",categoria:"Maquiagem",preco:86.91,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"96599",marca:"Niina Secrets",nome:"Batom Glassy Lips Niina Secrets Flash On 2ml",categoria:"Maquiagem",preco:59.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"58138",marca:"O Boticário",nome:"Nécessaire Rosa Infantil O Boticário",categoria:"Maquiagem",preco:37.90,precoCheio:null,pronta:false,ultimas:false},
+  /* SKINCARE */
+  {sku:"56526",marca:"Neo Dermo",nome:"Protetor Solar Facial Sem Cor Neo Dermo FPS 50 40g",categoria:"Skincare",preco:49.90,precoCheio:null,pronta:false,ultimas:false},
+  {sku:"85845",marca:"Niina Secrets",nome:"Gel de Limpeza Eudora Niina Secrets Skin 300g",categoria:"Skincare",preco:69.90,precoCheio:null,pronta:false,ultimas:false}
 ];
 
-function waLink(produto, preco) {
-  const msg = `Olá, Naiane! Vi no seu catálogo o ${produto} por ${preco} e quero saber mais.`;
-  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+var filtroCat = "Todos";
+var filtroDisp = "Todos";
+
+function formataPreco(n){
+  return "R$ " + n.toFixed(2).replace(".", ",");
 }
 
-function buildCard(p) {
-  const card = document.createElement("article");
+function waLink(p){
+  var msg = p.pronta
+    ? "Olá, Naiane! Quero o " + p.nome + " por " + formataPreco(p.preco) + " (pronta entrega)."
+    : "Olá, Naiane! Quero encomendar o " + p.nome + " por " + formataPreco(p.preco) + ".";
+  return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+}
+
+function buildCard(p){
+  var card = document.createElement("article");
   card.className = "product-card";
   card.dataset.categoria = p.categoria;
+  card.dataset.disp = p.pronta ? "pronta" : "encomenda";
 
-  // imagem com duas tentativas antes do selo da marca
-  const imgWrap = document.createElement("div");
-  imgWrap.className = "img-wrap";
+  var wrap = document.createElement("div");
+  wrap.className = "img-wrap";
 
-  const fallback = document.createElement("div");
-  fallback.className = "fallback";
-  fallback.textContent = p.marca;
-
-  const img = document.createElement("img");
+  var img = document.createElement("img");
   img.loading = "lazy";
   img.decoding = "async";
   img.alt = p.nome;
   img.src = FOTO_LOCAL + p.sku + "GG.jpg";
-  img.onerror = function () {
-    if (!this.dataset.cdn) {
+
+  var fallback = document.createElement("div");
+  fallback.className = "fallback";
+  fallback.textContent = p.marca;
+
+  img.onerror = function(){
+    if(!this.dataset.cdn){
       this.dataset.cdn = "1";
       this.src = FOTO_CDN + p.sku + "GG.jpg";
     } else {
@@ -399,91 +381,118 @@ function buildCard(p) {
     }
   };
 
-  imgWrap.append(img, fallback);
-  card.appendChild(imgWrap);
-
-  if (p.desconto) {
-    const badge = document.createElement("span");
-    badge.className = "gold-badge";
-    badge.textContent = p.desconto;
-    card.appendChild(badge);
+  var stack = document.createElement("div");
+  stack.className = "badge-stack";
+  var bDisp = document.createElement("span");
+  bDisp.className = "badge " + (p.pronta ? "badge-pronta" : "badge-encomenda");
+  bDisp.textContent = p.pronta ? "Pronta entrega" : "Sob encomenda";
+  stack.appendChild(bDisp);
+  if(p.ultimas){
+    var bU = document.createElement("span");
+    bU.className = "badge badge-ultimas";
+    bU.textContent = "Últimas unidades";
+    stack.appendChild(bU);
   }
 
-  const body = document.createElement("div");
+  wrap.append(img, fallback, stack);
+
+  if(p.precoCheio){
+    var off = document.createElement("span");
+    off.className = "gold-badge";
+    off.textContent = "-" + Math.round((1 - p.preco / p.precoCheio) * 100) + "%";
+    wrap.appendChild(off);
+  }
+
+  card.appendChild(wrap);
+
+  var body = document.createElement("div");
   body.className = "card-body";
 
-  const brand = document.createElement("div");
+  var brand = document.createElement("div");
   brand.className = "brand";
   brand.textContent = p.marca;
 
-  const name = document.createElement("h3");
+  var name = document.createElement("h3");
   name.className = "pname";
   name.textContent = p.nome;
 
-  const old = document.createElement("div");
+  var old = document.createElement("div");
   old.className = "old-price";
-  old.textContent = p.cheio || "";
+  old.textContent = p.precoCheio ? formataPreco(p.precoCheio) : "";
 
-  const price = document.createElement("div");
+  var price = document.createElement("div");
   price.className = "sale-price";
-  price.textContent = p.venda;
+  price.textContent = formataPreco(p.preco);
 
-  const btn = document.createElement("button");
-  btn.type = "button";
+  var btn = document.createElement("a");
   btn.className = "wa-btn";
+  btn.href = waLink(p);
+  btn.target = "_blank";
+  btn.rel = "noopener";
   btn.textContent = "Pedir no WhatsApp";
-  btn.addEventListener("click", () => {
-    window.open(waLink(p.nome, p.venda), "_blank", "noopener");
-  });
 
   body.append(brand, name, old, price, btn);
   card.appendChild(body);
   return card;
 }
 
-function renderGrid() {
-  const grid = document.getElementById("grid");
-  grid.innerHTML = "";
-  PRODUCTS.forEach(p => grid.appendChild(buildCard(p)));
+function aplicaFiltros(){
+  var cards = document.querySelectorAll(".product-card");
+  var visiveis = 0;
+  cards.forEach(function(c){
+    var okCat = filtroCat === "Todos" || c.dataset.categoria === filtroCat;
+    var okDisp = filtroDisp === "Todos" || c.dataset.disp === filtroDisp;
+    var mostrar = okCat && okDisp;
+    c.classList.toggle("hidden", !mostrar);
+    if(mostrar) visiveis++;
+  });
+  var label = document.getElementById("countLabel");
+  label.textContent = "Mostrando " + visiveis + (visiveis === 1 ? " produto" : " produtos");
 }
 
-function setupFilters() {
-  const buttons = document.querySelectorAll("[data-filter]");
-  const countLabel = document.getElementById("countLabel");
-  const cards = document.querySelectorAll(".product-card");
+function renderGrid(){
+  var grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  PRODUTOS.forEach(function(p){ grid.appendChild(buildCard(p)); });
+  aplicaFiltros();
+}
 
-  const plural = n => n === 1 ? "produto" : "produtos";
-  countLabel.textContent = `Mostrando ${cards.length} ${plural(cards.length)}`;
+function marcarAtivo(atributo, alvo){
+  document.querySelectorAll("[" + atributo + "]").forEach(function(b){
+    b.setAttribute("aria-pressed", b === alvo ? "true" : "false");
+  });
+}
 
-  buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const f = btn.dataset.filter;
-      buttons.forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-      let visible = 0;
-      document.querySelectorAll(".product-card").forEach(c => {
-        const show = f === "all" || c.dataset.categoria === f;
-        c.classList.toggle("hidden", !show);
-        if (show) visible++;
-      });
-      countLabel.textContent = `Mostrando ${visible} ${plural(visible)}`;
+function setupFiltros(){
+  document.querySelectorAll("[data-filter]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filtroCat = btn.dataset.filter;
+      marcarAtivo("data-filter", btn);
+      aplicaFiltros();
+    });
+  });
+  document.querySelectorAll("[data-disp]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filtroDisp = btn.dataset.disp;
+      marcarAtivo("data-disp", btn);
+      aplicaFiltros();
     });
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function(){
   renderGrid();
-  setupFilters();
+  setupFiltros();
 });
 
-// esconde o splash assim que a página termina de carregar
-window.addEventListener("load", () => {
-  const splash = document.getElementById("splash");
-  if (splash) splash.classList.add("off");
+window.addEventListener("load", function(){
+  var splash = document.getElementById("splash");
+  if(splash) splash.classList.add("off");
 });
-// trava de segurança: mesmo se algum recurso demorar, o splash sai
-setTimeout(() => {
-  const splash = document.getElementById("splash");
-  if (splash) splash.classList.add("off");
+
+setTimeout(function(){
+  var splash = document.getElementById("splash");
+  if(splash) splash.classList.add("off");
 }, 2500);
 </script>
 </body>
