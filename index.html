@@ -171,7 +171,7 @@ img{max-width:100%;display:block;}
 
 <main class="container p-4" id="produtos" style="padding-top:28px;">
   <div class="text-center mb-4">
-    <h2 class="serif" style="font-size:1.3rem;color:#A9707F;">Catálogo</h2>
+    <h2 class="serif" style="font-size:1.3rem;color:#A9707F;">Catálogo · Ciclo 17</h2>
     <p class="muted text-sm mt-1">Escolha uma categoria e toque em "Pedir no WhatsApp" para reservar o seu.</p>
   </div>
 
@@ -184,14 +184,13 @@ img{max-width:100%;display:block;}
       <button class="pill-btn" aria-pressed="false" data-filter="Cabelos">Cabelos</button>
       <button class="pill-btn" aria-pressed="false" data-filter="Corpo &amp; Banho">Corpo &amp; Banho</button>
       <button class="pill-btn" aria-pressed="false" data-filter="Maquiagem">Maquiagem</button>
-      <button class="pill-btn" aria-pressed="false" data-filter="Skincare">Skincare</button>
     </div>
     <div class="toggle-wrap mt-2" role="group" aria-label="Filtrar por disponibilidade">
       <button class="pill-btn" aria-pressed="true" data-disp="Todos">Todos</button>
-      <button class="pill-btn" aria-pressed="false" data-disp="pronta">Pronta entrega</button>
-      <button class="pill-btn" aria-pressed="false" data-disp="encomenda">Sob encomenda</button>
+      <button class="pill-btn" aria-pressed="false" data-disp="disponivel">Disponível</button>
+      <button class="pill-btn" aria-pressed="false" data-disp="ultimas">Últimas unidades</button>
     </div>
-    <p class="text-xs muted mt-2" id="countLabel" role="status">Mostrando 79 produtos</p>
+    <p class="text-xs muted mt-2" id="countLabel" role="status">Mostrando 46 produtos</p>
   </div>
 
   <div class="grid-products mt-3" id="grid"></div>
@@ -250,110 +249,52 @@ const FOTO_LOCAL = "img/";
 const FOTO_CDN = "https://sgi.e-boticario.com.br/Paginas/Imagens/Produtos/";
 
 const PRODUTOS = [
-  /* KITS */
-  {sku:"94661",marca:"O Boticário",nome:"Kit Presente Natal Magnific Rouge Camélia (2 itens)",categoria:"Kits",preco:159.90,precoCheio:null,pronta:true,ultimas:false},
-  {sku:"94663",marca:"Eudora",nome:"Kit Presente Natal Niina Secrets Make (3 itens)",categoria:"Kits",preco:144.90,precoCheio:null,pronta:true,ultimas:false},
-  {sku:"94667",marca:"Eudora",nome:"Kit Presente Natal Kiss Me Cabernet (2 itens)",categoria:"Kits",preco:119.90,precoCheio:null,pronta:true,ultimas:true},
-  {sku:"94670",marca:"Eudora",nome:"Kit Presente Natal Impression For Man (2 itens)",categoria:"Kits",preco:79.90,precoCheio:null,pronta:true,ultimas:true},
-  {sku:"98407",marca:"Instance",nome:"Combo Instance Pitaya Natal 2026",categoria:"Kits",preco:99.90,precoCheio:134.98,pronta:true,ultimas:false},
-  {sku:"97360",marca:"Instance",nome:"Combo Instance Maracujá Natal 2026",categoria:"Kits",preco:99.90,precoCheio:134.98,pronta:false,ultimas:false},
-  {sku:"97362",marca:"Instance",nome:"Combo Instance Frutas Vermelhas Natal 2026",categoria:"Kits",preco:44.90,precoCheio:47.98,pronta:true,ultimas:true},
-  {sku:"94136",marca:"Her Code",nome:"Kit Presente Natal Her Code (2 itens) 2026",categoria:"Kits",preco:299.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"94142",marca:"Liz",nome:"Kit Presente Natal Liz (3 itens)",categoria:"Kits",preco:219.90,precoCheio:null,pronta:false,ultimas:true},
-  {sku:"97365",marca:"La Victorie",nome:"Combo La Victorie Intense Natal 2026",categoria:"Kits",preco:279.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"86893",marca:"Siàge",nome:"Kit Siàge Mini Hair Plastia",categoria:"Kits",preco:46.90,precoCheio:null,pronta:true,ultimas:false},
-  {sku:"10000630",marca:"Cuide-se Bem",nome:"Combo Cuide-se Bem Suspiros de Amor 03",categoria:"Kits",preco:139.84,precoCheio:195.76,pronta:false,ultimas:false},
-  /* FEMININO */
-  {sku:"86902",marca:"Eudora",nome:"Eudora Noir Eau de Parfum 75ml",categoria:"Feminino",preco:159.90,precoCheio:null,pronta:true,ultimas:false},
-  {sku:"89642",marca:"Eudora",nome:"Eudora Absolu Eau de Parfum 75ml",categoria:"Feminino",preco:179.90,precoCheio:null,pronta:true,ultimas:false},
-  {sku:"87014",marca:"Eudora",nome:"Eudora Rouge Eau de Parfum 75ml",categoria:"Feminino",preco:171.90,precoCheio:null,pronta:true,ultimas:false},
-  {sku:"85165",marca:"O.U.I",nome:"O.U.I Mon Amie 037 Eau de Parfum Feminino 75ml",categoria:"Feminino",preco:334.00,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"50022",marca:"Her Code",nome:"Her Code Eau de Parfum 50ml",categoria:"Feminino",preco:208.89,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"48136",marca:"Floratta",nome:"Floratta Flores Secretas Desodorante Colônia 75ml",categoria:"Feminino",preco:86.91,precoCheio:174.90,pronta:true,ultimas:false},
-  {sku:"48303",marca:"Floratta",nome:"Floratta Red Desodorante Colônia 75ml",categoria:"Feminino",preco:126.91,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"82689",marca:"Egeo",nome:"Egeo Choc Desodorante Colônia 90ml",categoria:"Feminino",preco:99.90,precoCheio:164.90,pronta:true,ultimas:false},
-  {sku:"82688",marca:"Egeo",nome:"Egeo Dolce Desodorante Colônia 90ml",categoria:"Feminino",preco:122.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"88716",marca:"Eudora",nome:"Eudora Magnific Pink Peônia Desodorante Colônia 75ml",categoria:"Feminino",preco:99.89,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"87453",marca:"Lyra",nome:"Lyra Desodorante Colônia 75ml",categoria:"Feminino",preco:129.91,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"87380",marca:"Lyra",nome:"Lyra Happy Desodorante Colônia 75ml",categoria:"Feminino",preco:144.89,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"59012",marca:"Diva",nome:"Diva Suprema Desodorante Colônia 100ml",categoria:"Feminino",preco:119.91,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"85899",marca:"Eudora",nome:"Eudora Pulse Intense Desodorante Colônia 100ml",categoria:"Feminino",preco:74.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"88748",marca:"Kiss Me",nome:"Kiss Me Again Desodorante Colônia 50ml",categoria:"Feminino",preco:74.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"57550",marca:"Velvet",nome:"Velvet Inspire Desodorante Colônia 100ml",categoria:"Feminino",preco:85.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"94060",marca:"Velvet",nome:"Eudora Velvet Divine Desodorante Colônia 100ml",categoria:"Feminino",preco:85.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"87517",marca:"Velvet",nome:"Eudora Velvet Confident Desodorante Colônia 100ml",categoria:"Feminino",preco:104.89,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"89767",marca:"Velvet",nome:"Eudora Velvet Soul Desodorante Colônia 100ml",categoria:"Feminino",preco:79.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"53138",marca:"Imensi",nome:"Imensi Infinite Desodorante Colônia 100ml",categoria:"Feminino",preco:129.90,precoCheio:null,pronta:false,ultimas:false},
-  /* MASCULINO */
-  {sku:"49766",marca:"Uomini",nome:"Uomini Black Desodorante Colônia 100ml",categoria:"Masculino",preco:209.90,precoCheio:null,pronta:true,ultimas:false},
-  {sku:"90513",marca:"Malbec",nome:"Malbec Desodorante Colônia 100ml",categoria:"Masculino",preco:199.89,precoCheio:219.90,pronta:true,ultimas:false},
-  {sku:"87842",marca:"The Blend",nome:"The Blend Amber Saffron Eau de Parfum 100ml",categoria:"Masculino",preco:329.91,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"47950",marca:"Zaad",nome:"Zaad Eau de Parfum 95ml",categoria:"Masculino",preco:296.89,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"74438",marca:"Arbo",nome:"Arbo Desodorante Colônia 100ml",categoria:"Masculino",preco:141.40,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"58845",marca:"Club 6",nome:"Club 6 Spotlight Desodorante Colônia 95ml",categoria:"Masculino",preco:119.89,precoCheio:null,pronta:true,ultimas:false},
-  {sku:"87938",marca:"Club 6",nome:"Club 6 Prestige Eau de Parfum 95ml",categoria:"Masculino",preco:139.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"87293",marca:"Club 6",nome:"Club 6 Desodorante Colônia 95ml",categoria:"Masculino",preco:124.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"49579",marca:"Impression",nome:"Impression In Black Eau de Parfum 100ml",categoria:"Masculino",preco:182.89,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"78620",marca:"Pulse",nome:"Pulse Desodorante Colônia 100ml",categoria:"Masculino",preco:69.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"58056",marca:"Pulse",nome:"Pulse Power Desodorante Colônia 100ml",categoria:"Masculino",preco:65.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"92219",marca:"Volpe",nome:"Volpe Desodorante Colônia 100ml",categoria:"Masculino",preco:144.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"57597",marca:"Eudora H",nome:"Eudora H Marine Desodorante Colônia 100ml",categoria:"Masculino",preco:79.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"94053",marca:"Eudora H",nome:"Eudora H Ready Desodorante Colônia 100ml",categoria:"Masculino",preco:99.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"50112",marca:"Eudora H",nome:"Eudora H Refresh Desodorante Colônia 100ml",categoria:"Masculino",preco:99.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"55366",marca:"Arbo",nome:"Arbo Atlântica Desodorante Colônia 100ml",categoria:"Masculino",preco:141.89,precoCheio:null,pronta:false,ultimas:false},
-  /* CABELOS */
-  {sku:"55764",marca:"Siàge",nome:"Kit Cronograma Capilar Acelerado Siàge Pro Cronology (3 itens)",categoria:"Cabelos",preco:89.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"53506",marca:"Siàge",nome:"Máscara Capilar Siàge Acelera o Crescimento 250g",categoria:"Cabelos",preco:49.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"49696",marca:"Siàge",nome:"Condicionador Siàge Acelera o Crescimento 200ml",categoria:"Cabelos",preco:39.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"49726",marca:"Siàge",nome:"Shampoo Siàge Acelera o Crescimento 250ml",categoria:"Cabelos",preco:39.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"55803",marca:"Siàge",nome:"Condicionador Siàge Resgate Imediato 200ml",categoria:"Cabelos",preco:52.99,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"49699",marca:"Siàge",nome:"Condicionador Siàge Liso Intenso 200ml",categoria:"Cabelos",preco:29.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"47176",marca:"Siàge",nome:"Condicionador Siàge Glow Expert 200ml",categoria:"Cabelos",preco:38.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"30302",marca:"Siàge",nome:"Condicionador Siàge Hidratação Micelar 200ml",categoria:"Cabelos",preco:52.99,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"88917",marca:"Siàge",nome:"Máscara de Blindagem Siàge Nutri Diamond 250g",categoria:"Cabelos",preco:62.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"87559",marca:"Siàge",nome:"Máscara Capilar Siàge Volume Imediato 250g",categoria:"Cabelos",preco:62.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"53521",marca:"Siàge",nome:"Máscara Capilar Siàge Reconstrói os Fios 250g",categoria:"Cabelos",preco:62.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"94401",marca:"Siàge",nome:"Óleo Nutritivo Siàge Nutri Diamond 60ml",categoria:"Cabelos",preco:67.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"87950",marca:"Siàge",nome:"Sérum Pró-Volume Siàge Volume Imediato 100ml",categoria:"Cabelos",preco:59.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"86875",marca:"Siàge",nome:"Supreme Oil Siàge Nutri Rosé 60ml",categoria:"Cabelos",preco:69.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"88641",marca:"Siàge",nome:"Óleo em Creme Siàge Nutri Acid Complex 30ml",categoria:"Cabelos",preco:25.99,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"58310",marca:"Siàge",nome:"Creme para Pentear Definição Siàge Pro Cronology Curvas 300ml",categoria:"Cabelos",preco:39.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"88918",marca:"Siàge",nome:"Bruma Impermeabilizante Siàge Nutri Diamond 100ml",categoria:"Cabelos",preco:69.99,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"82825",marca:"Match",nome:"Condicionador Hidratante Match Loiro Reparado 280ml",categoria:"Cabelos",preco:35.17,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"50207",marca:"Malbec",nome:"Tônico Capilar Malbec Club Antiqueda 100ml",categoria:"Cabelos",preco:69.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"89693",marca:"Match",nome:"Shampoo Match Escudo de Hidratação 300ml",categoria:"Cabelos",preco:34.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"55105",marca:"Cuide-se Bem",nome:"Creme de Pentear Seiva de Babosa Cuide-se Bem Feira 200ml",categoria:"Cabelos",preco:29.90,precoCheio:null,pronta:false,ultimas:false},
-  /* CORPO & BANHO */
-  {sku:"52384",marca:"Instance",nome:"Instance Cereja e Amêndoas Creme Hidratante Corporal 400ml",categoria:"Corpo & Banho",preco:44.90,precoCheio:null,pronta:true,ultimas:false},
-  {sku:"47818",marca:"Instance",nome:"Desodorante Antitranspirante Aerossol Sem Cheiro Instance 150ml",categoria:"Corpo & Banho",preco:17.90,precoCheio:null,pronta:true,ultimas:false},
-  {sku:"85369",marca:"Instance",nome:"Sabonete Vegetal em Barra Perfumado Instance Frutas Vermelhas 4x80g",categoria:"Corpo & Banho",preco:29.90,precoCheio:null,pronta:true,ultimas:false},
-  {sku:"87127",marca:"Instance",nome:"Refil Creme Hidratante Instance Frutas Vermelhas 350ml",categoria:"Corpo & Banho",preco:37.90,precoCheio:null,pronta:true,ultimas:false},
-  {sku:"51581",marca:"Floratta",nome:"Body Spray Desodorante Floratta Simple Love 100ml",categoria:"Corpo & Banho",preco:37.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"58978",marca:"Nativa Spa",nome:"Loção Nutritiva Desodorante Nativa Spa Uva Merlot 400ml",categoria:"Corpo & Banho",preco:69.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"57046",marca:"Cuide-se Bem",nome:"Creme Esfoliante Intenso Cuide-se Bem Doçura na Pessegueira 200g",categoria:"Corpo & Banho",preco:59.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"87284",marca:"Cuide-se Bem",nome:"Body Splash Desodorante Colônia Cuide-se Bem Doçura na Pessegura 200ml",categoria:"Corpo & Banho",preco:75.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"52374",marca:"Instance",nome:"Kit Sabonetes em Barra Vegetal Perfumado Instance Karité 4x80g",categoria:"Corpo & Banho",preco:32.99,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"51092",marca:"Instance",nome:"Refil Creme Hidratante Instance Maracujá 350ml",categoria:"Corpo & Banho",preco:49.99,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"87128",marca:"Instance",nome:"Creme Hidratante Desodorante Corporal Instance Frutas Vermelhas 180ml",categoria:"Corpo & Banho",preco:28.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"87126",marca:"Instance",nome:"Creme Hidratante Desodorante Corporal Instance Frutas Vermelhas 400ml",categoria:"Corpo & Banho",preco:48.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"86225",marca:"Instance",nome:"Creme Hidratante Desodorante Corporal Instance Baunilha Intensa 400ml",categoria:"Corpo & Banho",preco:48.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"90984",marca:"Instance",nome:"Creme Desodorante Hidratante Corporal Instance Pink Pitaya 400ml",categoria:"Corpo & Banho",preco:44.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"59065",marca:"Instance",nome:"Creme Hidratante Desodorante Corporal Instance Rosa Absoluta 350ml",categoria:"Corpo & Banho",preco:49.99,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"51088",marca:"Instance",nome:"Refil Creme Hidratante Instance Karité 350ml",categoria:"Corpo & Banho",preco:49.99,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"51087",marca:"Instance",nome:"Refil Creme Hidratante Instance Frutas Vermelhas 350ml",categoria:"Corpo & Banho",preco:49.99,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"87759",marca:"Instance",nome:"Body Splash Desodorante Colônia Instance Baunilha 200ml",categoria:"Corpo & Banho",preco:62.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"87767",marca:"Instance",nome:"Spray Perfumado Desodorante Colônia Instance Frutas Vermelhas 200ml",categoria:"Corpo & Banho",preco:62.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"89715",marca:"Eudora",nome:"Body Spray Desodorante Eudora Absolu 100ml",categoria:"Corpo & Banho",preco:41.90,precoCheio:null,pronta:false,ultimas:false},
-  /* MAQUIAGEM */
-  {sku:"51276",marca:"Make B.",nome:"Base Líquida Make B. Glycolic TX Cor 230 30g",categoria:"Maquiagem",preco:86.91,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"51280",marca:"Make B.",nome:"Base Líquida Make B. Glycolic TX Cor 220 30g",categoria:"Maquiagem",preco:86.91,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"51274",marca:"Make B.",nome:"Base Líquida Make B. Glycolic TX Cor 270 30g",categoria:"Maquiagem",preco:86.91,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"51282",marca:"Make B.",nome:"Base Líquida Make B. Glycolic TX Cor 330 30g",categoria:"Maquiagem",preco:86.91,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"96599",marca:"Niina Secrets",nome:"Batom Glassy Lips Niina Secrets Flash On 2ml",categoria:"Maquiagem",preco:59.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"58138",marca:"O Boticário",nome:"Nécessaire Rosa Infantil O Boticário",categoria:"Maquiagem",preco:37.90,precoCheio:null,pronta:false,ultimas:false},
-  /* SKINCARE */
-  {sku:"56526",marca:"Neo Dermo",nome:"Protetor Solar Facial Sem Cor Neo Dermo FPS 50 40g",categoria:"Skincare",preco:49.90,precoCheio:null,pronta:false,ultimas:false},
-  {sku:"85845",marca:"Niina Secrets",nome:"Gel de Limpeza Eudora Niina Secrets Skin 300g",categoria:"Skincare",preco:69.90,precoCheio:null,pronta:false,ultimas:false}
+  {sku:"10000632",marca:"Coffee",nome:"Combo Coffee Desodorante Colônia Spicy",categoria:"Kits",preco:399.80,status:"disponivel"},
+  {sku:"48141",marca:"Accordes",nome:"Accordes Desodorante Colônia 80ml",categoria:"Feminino",preco:199.90,status:"disponivel"},
+  {sku:"89260",marca:"Styletto",nome:"Boticoll Desodorante Colônia Styletto 100ml",categoria:"Feminino",preco:123.90,status:"ultimas"},
+  {sku:"22248",marca:"Boticollection",nome:"Boticollection Cecita Desodorante Colônia 100ml",categoria:"Feminino",preco:107.90,status:"disponivel"},
+  {sku:"88754",marca:"Coffee Woman",nome:"Coffee Woman Spicy Floriental Especiado Desodorante Colônia 100ml",categoria:"Feminino",preco:199.90,status:"disponivel"},
+  {sku:"87532",marca:"Diva",nome:"Diva Mirage Desodorante Colônia 100ml",categoria:"Feminino",preco:124.90,status:"ultimas"},
+  {sku:"89642",marca:"Eudora",nome:"Eudora Absolu Eau de Parfum 75ml",categoria:"Feminino",preco:179.90,status:"disponivel"},
+  {sku:"84974",marca:"Floratta",nome:"Floratta Blue Crystal Desodorante Colônia 75ml",categoria:"Feminino",preco:149.91,status:"disponivel"},
+  {sku:"52493",marca:"Floratta",nome:"Floratta My Blue Desodorante Colônia 75ml",categoria:"Feminino",preco:139.90,status:"disponivel"},
+  {sku:"87293",marca:"Club 6",nome:"Club 6 Desodorante Colônia 95ml",categoria:"Masculino",preco:124.90,status:"disponivel"},
+  {sku:"88757",marca:"Coffee Man",nome:"Coffee Man Spicy Oriental Especiado Desodorante Colônia 100ml",categoria:"Masculino",preco:199.90,status:"disponivel"},
+  {sku:"84400",marca:"Malbec",nome:"Malbec Bleu Desodorante Colônia 100ml",categoria:"Masculino",preco:203.89,status:"disponivel"},
+  {sku:"90513",marca:"Malbec",nome:"Malbec Desodorante Colônia 100ml",categoria:"Masculino",preco:199.89,status:"disponivel"},
+  {sku:"55357",marca:"Malbec",nome:"Malbec Eau de Parfum 90ml",categoria:"Masculino",preco:237.89,status:"disponivel"},
+  {sku:"84385",marca:"Malbec",nome:"Malbec Signature Eau de Parfum 90ml",categoria:"Masculino",preco:339.90,status:"disponivel"},
+  {sku:"87842",marca:"The Blend",nome:"The Blend Amber Saffron Eau de Parfum 100ml",categoria:"Masculino",preco:329.91,status:"ultimas"},
+  {sku:"47951",marca:"Zaad",nome:"Zaad Mondo Eau de Parfum 95ml",categoria:"Masculino",preco:279.89,status:"ultimas"},
+  {sku:"10000652",marca:"Siàge",nome:"Combo Siàge Mini",categoria:"Cabelos",preco:49.97,status:"disponivel"},
+  {sku:"10000653",marca:"Siàge",nome:"Combo Siàge Mini 02",categoria:"Cabelos",preco:75.96,status:"disponivel"},
+  {sku:"10000654",marca:"Siàge",nome:"Combo Siàge Mini 03",categoria:"Cabelos",preco:43.97,status:"disponivel"},
+  {sku:"95564",marca:"Siàge",nome:"Condicionador Siàge Nutri Acid.Complex Mini 30ml",categoria:"Cabelos",preco:15.99,status:"disponivel"},
+  {sku:"95166",marca:"Hadiya",nome:"Hair Mist Spray Perfumado para Cabelos Hadiya 50ml",categoria:"Cabelos",preco:129.90,status:"disponivel"},
+  {sku:"95566",marca:"Siàge",nome:"Máscara Balm Preenchedora Siàge Resgate Imediato Mini 30ml",categoria:"Cabelos",preco:19.99,status:"disponivel"},
+  {sku:"95563",marca:"Siàge",nome:"Shampoo Siàge Nutri Acid.Complex Mini 30ml",categoria:"Cabelos",preco:13.99,status:"disponivel"},
+  {sku:"90502",marca:"Lily",nome:"Óleo Elixir Acetinado Capilar Lily 50ml",categoria:"Cabelos",preco:109.90,status:"disponivel"},
+  {sku:"90981",marca:"Nativa Spa",nome:"Body Splash Desodorante Colônia Nativa Spa Ameixa Intensa 200ml",categoria:"Corpo & Banho",preco:84.90,status:"disponivel"},
+  {sku:"86369",marca:"Nativa Spa",nome:"Body Splash Desodorante Nativa Spa Orquídea Lumière 200ml",categoria:"Corpo & Banho",preco:87.90,status:"disponivel"},
+  {sku:"90984",marca:"Instance",nome:"Creme Desodorante Hidratante Corporal Instance Pink Pitaya 400ml",categoria:"Corpo & Banho",preco:44.90,status:"disponivel"},
+  {sku:"57043",marca:"Cuide-se Bem",nome:"Creme Hidratante Deslizante para Lâmina Cuide-se Bem Doçura Na Pessegura 200ml",categoria:"Corpo & Banho",preco:56.90,status:"disponivel"},
+  {sku:"97183",marca:"Hadiya",nome:"Creme Hidratante Desodorante Corporal Hadiya 200g",categoria:"Corpo & Banho",preco:129.89,status:"disponivel"},
+  {sku:"94852",marca:"Cuide-se Bem",nome:"Cuide-se Bem Loção Hidratante Relaxante Corporal Acerola e Vai, 200ml",categoria:"Corpo & Banho",preco:56.90,status:"disponivel"},
+  {sku:"85672",marca:"Cuide-se Bem",nome:"Loção Desodorante Hidratante Corporal Cuide-se Bem Cereja de Fases 200ml",categoria:"Corpo & Banho",preco:56.90,status:"disponivel"},
+  {sku:"53510",marca:"Cuide-se Bem",nome:"Loção Desodorante Hidratante Corporal Cuide-se Bem Show de Banho 200ml",categoria:"Corpo & Banho",preco:56.90,status:"disponivel"},
+  {sku:"89654",marca:"Cuide-se Bem",nome:"Loção Desodorante Hidratante Corporal Cuide-se Bem Suspiros de Amor 180ml",categoria:"Corpo & Banho",preco:56.90,status:"disponivel"},
+  {sku:"88411",marca:"Cuide-se Bem",nome:"Loção Desodorante Hidratante Corporal Cuide-se Bem Suspiros de Amor 400ml",categoria:"Corpo & Banho",preco:78.90,status:"disponivel"},
+  {sku:"49898",marca:"Cuide-se Bem",nome:"Loção Hidratante Desodorante Corporal Cuide-se Bem Cereja Livre 200ml",categoria:"Corpo & Banho",preco:56.90,status:"disponivel"},
+  {sku:"88689",marca:"Cuide-se Bem",nome:"Loção Hidratante Desodorante Corporal Cuide-se Bem Nuvem 200ml",categoria:"Corpo & Banho",preco:56.90,status:"disponivel"},
+  {sku:"88415",marca:"Cuide-se Bem",nome:"Sabonete em Mousse Cuide-se Bem Suspiros de Amor 150ml",categoria:"Corpo & Banho",preco:55.90,status:"disponivel"},
+  {sku:"51165",marca:"Cuide-se Bem",nome:"Sabonetes Cuide-se Bem Rosa e Algodão 4x80g Cada",categoria:"Corpo & Banho",preco:38.90,status:"disponivel"},
+  {sku:"50882",marca:"Cuide-se Bem",nome:"Sabonetes em Barra Cuide-se Boa Noite 4x80g",categoria:"Corpo & Banho",preco:38.90,status:"ultimas"},
+  {sku:"86166",marca:"Make B.",nome:"Balm Labial Noturno Make B. Lip Chronology Night Mask 9g",categoria:"Maquiagem",preco:74.90,status:"ultimas"},
+  {sku:"50704",marca:"Make B.",nome:"Blush em Pó Mate Berry Make B. 5,5g",categoria:"Maquiagem",preco:89.90,status:"ultimas"},
+  {sku:"71500",marca:"Make B.",nome:"Lápis Retrátil para Olhos Marrom Make B.",categoria:"Maquiagem",preco:69.90,status:"ultimas"},
+  {sku:"88520",marca:"Make B.",nome:"Make B. Batom Cremoso Watermelon 3,6g",categoria:"Maquiagem",preco:64.90,status:"ultimas"},
+  {sku:"56837",marca:"Make B.",nome:"Nécessaire Preta com Alça Make B.",categoria:"Maquiagem",preco:79.90,status:"ultimas"},
+  {sku:"53847",marca:"Make B.",nome:"Pincel Duo para Olhos Make B.",categoria:"Maquiagem",preco:37.90,status:"disponivel"}
 ];
 
 var filtroCat = "Todos";
@@ -364,9 +305,8 @@ function formataPreco(n){
 }
 
 function waLink(p){
-  var msg = p.pronta
-    ? "Olá, Naiane! Quero o " + p.nome + " por " + formataPreco(p.preco) + " (pronta entrega)."
-    : "Olá, Naiane! Quero encomendar o " + p.nome + " por " + formataPreco(p.preco) + ".";
+  var msg = "Olá, Naiane! Quero o " + p.nome + " por " + formataPreco(p.preco) + ".";
+  if(p.status === "ultimas") msg += " (vi que está nas últimas unidades.)";
   return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
 }
 
@@ -374,7 +314,7 @@ function buildCard(p){
   var card = document.createElement("article");
   card.className = "product-card";
   card.dataset.categoria = p.categoria;
-  card.dataset.disp = p.pronta ? "pronta" : "encomenda";
+  card.dataset.disp = p.status;
 
   var wrap = document.createElement("div");
   wrap.className = "img-wrap";
@@ -402,24 +342,12 @@ function buildCard(p){
   var stack = document.createElement("div");
   stack.className = "badge-stack";
   var bDisp = document.createElement("span");
-  bDisp.className = "badge " + (p.pronta ? "badge-pronta" : "badge-encomenda");
-  bDisp.textContent = p.pronta ? "Pronta entrega" : "Sob encomenda";
+  bDisp.className = "badge " + (p.status === "ultimas" ? "badge-ultimas" : "badge-pronta");
+  bDisp.textContent = p.status === "ultimas" ? "Últimas unidades" : "Disponível";
   stack.appendChild(bDisp);
-  if(p.ultimas){
-    var bU = document.createElement("span");
-    bU.className = "badge badge-ultimas";
-    bU.textContent = "Últimas unidades";
-    stack.appendChild(bU);
-  }
 
   wrap.append(img, fallback, stack);
 
-  if(p.precoCheio){
-    var off = document.createElement("span");
-    off.className = "gold-badge";
-    off.textContent = "-" + Math.round((1 - p.preco / p.precoCheio) * 100) + "%";
-    wrap.appendChild(off);
-  }
 
   card.appendChild(wrap);
 
@@ -434,9 +362,6 @@ function buildCard(p){
   name.className = "pname";
   name.textContent = p.nome;
 
-  var old = document.createElement("div");
-  old.className = "old-price";
-  old.textContent = p.precoCheio ? formataPreco(p.precoCheio) : "";
 
   var price = document.createElement("div");
   price.className = "sale-price";
@@ -449,7 +374,7 @@ function buildCard(p){
   btn.rel = "noopener";
   btn.textContent = "Pedir no WhatsApp";
 
-  body.append(brand, name, old, price, btn);
+  body.append(brand, name, price, btn);
   card.appendChild(body);
   return card;
 }
