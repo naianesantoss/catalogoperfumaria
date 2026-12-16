@@ -114,6 +114,22 @@ img{max-width:100%;display:block;}
 .toggle-wrap{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
 .toggle-wrap::-webkit-scrollbar{display:none;}
 .toggle-wrap .pill-btn{flex-shrink:0;padding:8px 16px;font-size:.88rem;min-height:40px;}
+
+/* filtros: no desktop quebram linha em vez de rolar escondido */
+@media (min-width:820px){
+  .toggle-wrap{flex-wrap:wrap;overflow-x:visible;}
+  .filter-bar{top:72px;}
+}
+/* celular */
+@media (max-width:420px){
+  .sticky-head .pill-btn{padding:9px 14px;font-size:.85rem;}
+  .marca small{display:none;}
+  .card-body{padding:2px 12px 14px;}
+  .pname{font-size:.9rem;}
+  .sale-price{font-size:1.2rem;}
+}
+@media (max-width:359px){.grid-products{grid-template-columns:1fr;}}
+@media (min-width:1280px){.grid-products{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}}
 /* passos e destaque */
 .step-circle{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#FFF;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:1.5rem;font-weight:700;margin:0 auto 12px;box-shadow:0 6px 16px rgba(169,112,127,.3);}
 .highlight-block{background:linear-gradient(135deg,var(--rose) 0%,var(--rose-dark) 100%);color:#FFF;border-radius:24px;padding:40px 24px;text-align:center;box-shadow:0 14px 36px rgba(169,112,127,.3);}
@@ -171,26 +187,24 @@ img{max-width:100%;display:block;}
 
 <main class="container p-4" id="produtos" style="padding-top:28px;">
   <div class="text-center mb-4">
-    <h2 class="serif" style="font-size:1.3rem;color:#A9707F;">Catálogo · Ciclo 17</h2>
+    <h2 class="serif" style="font-size:1.3rem;color:#A9707F;">Catálogo</h2>
     <p class="muted text-sm mt-1">Escolha uma categoria e toque em "Pedir no WhatsApp" para reservar o seu.</p>
   </div>
 
   <div class="filter-bar">
-    <div class="toggle-wrap" role="group" aria-label="Filtrar por categoria">
-      <button class="pill-btn" aria-pressed="true" data-filter="Todos">Todos</button>
+    <div class="toggle-wrap" role="group" aria-label="Filtrar por categoria" id="filtros-categoria">      <button class="pill-btn" aria-pressed="true" data-filter="Todos">Todos</button>
       <button class="pill-btn" aria-pressed="false" data-filter="Kits">Kits</button>
       <button class="pill-btn" aria-pressed="false" data-filter="Feminino">Feminino</button>
       <button class="pill-btn" aria-pressed="false" data-filter="Masculino">Masculino</button>
       <button class="pill-btn" aria-pressed="false" data-filter="Cabelos">Cabelos</button>
       <button class="pill-btn" aria-pressed="false" data-filter="Corpo &amp; Banho">Corpo &amp; Banho</button>
-      <button class="pill-btn" aria-pressed="false" data-filter="Maquiagem">Maquiagem</button>
-    </div>
+      <button class="pill-btn" aria-pressed="false" data-filter="Maquiagem">Maquiagem</button></div>
     <div class="toggle-wrap mt-2" role="group" aria-label="Filtrar por disponibilidade">
       <button class="pill-btn" aria-pressed="true" data-disp="Todos">Todos</button>
       <button class="pill-btn" aria-pressed="false" data-disp="disponivel">Disponível</button>
       <button class="pill-btn" aria-pressed="false" data-disp="ultimas">Últimas unidades</button>
     </div>
-    <p class="text-xs muted mt-2" id="countLabel" role="status">Mostrando 46 produtos</p>
+    <p class="text-xs muted mt-2" id="countLabel" role="status"></p>
   </div>
 
   <div class="grid-products mt-3" id="grid"></div>
@@ -249,32 +263,88 @@ const FOTO_LOCAL = "img/";
 const FOTO_CDN = "https://sgi.e-boticario.com.br/Paginas/Imagens/Produtos/";
 
 const PRODUTOS = [
-  {sku:"10000632",marca:"Coffee",nome:"Combo Coffee Desodorante Colônia Spicy",categoria:"Kits",preco:399.80,status:"disponivel"},
-  {sku:"48141",marca:"Accordes",nome:"Accordes Desodorante Colônia 80ml",categoria:"Feminino",preco:199.90,status:"disponivel"},
-  {sku:"89260",marca:"Styletto",nome:"Boticoll Desodorante Colônia Styletto 100ml",categoria:"Feminino",preco:123.90,status:"ultimas"},
+  {sku:"10000632",marca:"Coffee",nome:"Combo Coffee Spicy",categoria:"Kits",preco:399.80,status:"disponivel"},
+  {sku:"10001061",marca:"Coffee",nome:"Combo Coffee Spicy + Dream",categoria:"Kits",preco:295.79,status:"disponivel"},
+  {sku:"10000633",marca:"Dream",nome:"Combo Dream (colônia + body splash)",categoria:"Kits",preco:191.79,status:"disponivel"},
+  {sku:"97352",marca:"Eudora",nome:"Combo Eudora Royal Feminino — Especial Natal",categoria:"Kits",preco:164.90,status:"disponivel"},
+  {sku:"97322",marca:"Her Code",nome:"Combo Her Code Climax — Especial Natal",categoria:"Kits",preco:264.89,status:"disponivel"},
+  {sku:"98407",marca:"Instance",nome:"Combo Instance Pitaya — Especial Natal",categoria:"Kits",preco:99.90,status:"disponivel"},
+  {sku:"10000652",marca:"Siàge",nome:"Combo Siàge Mini",categoria:"Kits",preco:49.97,status:"disponivel"},
+  {sku:"10000653",marca:"Siàge",nome:"Combo Siàge Mini 02",categoria:"Kits",preco:75.96,status:"disponivel"},
+  {sku:"10000654",marca:"Siàge",nome:"Combo Siàge Mini 03",categoria:"Kits",preco:43.97,status:"disponivel"},
+  {sku:"97370",marca:"Siàge",nome:"Combo Siàge Reconstrói os Fios 02 — Especial Natal",categoria:"Kits",preco:89.90,status:"disponivel"},
+  {sku:"90806",marca:"Floratta",nome:"Estojo Floratta Blue — Especial Natal",categoria:"Kits",preco:119.90,status:"disponivel"},
+  {sku:"94136",marca:"Her Code",nome:"Kit Presente Natal Her Code (2 itens)",categoria:"Kits",preco:299.90,status:"disponivel"},
+  {sku:"94661",marca:"O Boticário",nome:"Kit Presente Natal Magnific Rouge Camélia (2 itens)",categoria:"Kits",preco:159.90,status:"disponivel"},
+  {sku:"97978",marca:"Diva",nome:"Combo Diva Hair Mist — Especial Natal",categoria:"Kits",preco:184.91,status:"ultimas"},
+  {sku:"97358",marca:"Eudora",nome:"Combo Eudora Velvet Sensual — Especial Natal",categoria:"Kits",preco:179.89,status:"ultimas"},
+  {sku:"97360",marca:"Instance",nome:"Combo Instance Maracujá — Especial Natal",categoria:"Kits",preco:99.90,status:"ultimas"},
+  {sku:"98237",marca:"Lily",nome:"Combo Lily L'Or Elixir — Especial Natal",categoria:"Kits",preco:457.91,status:"ultimas"},
+  {sku:"97353",marca:"Lyra",nome:"Combo Lyra — Especial Natal",categoria:"Kits",preco:79.90,status:"ultimas"},
+  {sku:"97988",marca:"O.U.I.",nome:"Combo O.U.I. Iconique 02 — Especial Natal",categoria:"Kits",preco:224.00,status:"ultimas"},
+  {sku:"97982",marca:"O.U.I.",nome:"Combo O.U.I. Lamouresse 02 — Especial Natal",categoria:"Kits",preco:432.99,status:"ultimas"},
+  {sku:"97983",marca:"O.U.I.",nome:"Combo O.U.I. Madeleine 02 — Especial Natal",categoria:"Kits",preco:293.99,status:"ultimas"},
+  {sku:"97986",marca:"O.U.I.",nome:"Combo O.U.I. Scapin 245 Intense 02 — Especial Natal",categoria:"Kits",preco:478.01,status:"ultimas"},
+  {sku:"94525",marca:"Elysée",nome:"Kit Presente Natal Elysée (2 itens)",categoria:"Kits",preco:384.90,status:"ultimas"},
   {sku:"22248",marca:"Boticollection",nome:"Boticollection Cecita Desodorante Colônia 100ml",categoria:"Feminino",preco:107.90,status:"disponivel"},
-  {sku:"88754",marca:"Coffee Woman",nome:"Coffee Woman Spicy Floriental Especiado Desodorante Colônia 100ml",categoria:"Feminino",preco:199.90,status:"disponivel"},
-  {sku:"87532",marca:"Diva",nome:"Diva Mirage Desodorante Colônia 100ml",categoria:"Feminino",preco:124.90,status:"ultimas"},
+  {sku:"49252",marca:"Coffee",nome:"Coffee Woman Seduction Floriental Frutal Desodorante Colônia 100ml",categoria:"Feminino",preco:229.90,status:"disponivel"},
+  {sku:"88754",marca:"Coffee",nome:"Coffee Woman Spicy Floriental Especiado Desodorante Colônia 100ml",categoria:"Feminino",preco:199.90,status:"disponivel"},
+  {sku:"59012",marca:"Diva",nome:"Diva Suprema Desodorante Colônia 100ml",categoria:"Feminino",preco:119.91,status:"disponivel"},
+  {sku:"53518",marca:"Elysée",nome:"Elysée Eau de Parfum 50ml",categoria:"Feminino",preco:329.90,status:"disponivel"},
   {sku:"89642",marca:"Eudora",nome:"Eudora Absolu Eau de Parfum 75ml",categoria:"Feminino",preco:179.90,status:"disponivel"},
+  {sku:"50271",marca:"Kiss Me",nome:"Eudora Kiss Me Now Desodorante Colônia 50ml",categoria:"Feminino",preco:74.90,status:"disponivel"},
+  {sku:"87517",marca:"Eudora",nome:"Eudora Velvet Confident Desodorante Colônia 100ml",categoria:"Feminino",preco:104.89,status:"disponivel"},
   {sku:"84974",marca:"Floratta",nome:"Floratta Blue Crystal Desodorante Colônia 75ml",categoria:"Feminino",preco:149.91,status:"disponivel"},
   {sku:"52493",marca:"Floratta",nome:"Floratta My Blue Desodorante Colônia 75ml",categoria:"Feminino",preco:139.90,status:"disponivel"},
+  {sku:"58373",marca:"Floratta",nome:"Floratta Red Blossom Desodorante Colônia 75ml",categoria:"Feminino",preco:139.90,status:"disponivel"},
+  {sku:"48296",marca:"Floratta",nome:"Floratta Rose Bouquet Desodorante Colônia 75ml",categoria:"Feminino",preco:139.90,status:"disponivel"},
+  {sku:"88135",marca:"Floratta",nome:"Floratta Rose Sucrée Eau de Parfum 75ml",categoria:"Feminino",preco:229.90,status:"disponivel"},
+  {sku:"52752",marca:"Glamour Secrets",nome:"Glamour Secrets Black Intense Desodorante Colônia 75ml",categoria:"Feminino",preco:164.90,status:"disponivel"},
+  {sku:"87380",marca:"Lyra",nome:"Lyra Happy Desodorante Colônia 75ml",categoria:"Feminino",preco:144.89,status:"disponivel"},
+  {sku:"87340",marca:"Pulse",nome:"Pulse Boost Desodorante Colônia 100ml",categoria:"Feminino",preco:94.99,status:"disponivel"},
+  {sku:"58056",marca:"Pulse",nome:"Pulse Power Desodorante Colônia 100ml",categoria:"Feminino",preco:65.90,status:"disponivel"},
+  {sku:"89260",marca:"Styletto",nome:"Boticoll Desodorante Colônia Styletto 100ml",categoria:"Feminino",preco:123.90,status:"ultimas"},
+  {sku:"87532",marca:"Diva",nome:"Diva Mirage Desodorante Colônia 100ml",categoria:"Feminino",preco:124.90,status:"ultimas"},
+  {sku:"85899",marca:"Pulse",nome:"Eudora Pulse Intense Desodorante Colônia 100ml",categoria:"Feminino",preco:74.90,status:"ultimas"},
+  {sku:"88748",marca:"Kiss Me",nome:"Kiss Me Again Desodorante Colônia 50ml",categoria:"Feminino",preco:74.90,status:"ultimas"},
+  {sku:"48141",marca:"Accordes",nome:"Accordes Desodorante Colônia 80ml",categoria:"Masculino",preco:199.90,status:"disponivel"},
+  {sku:"85644",marca:"Botica 214",nome:"Botica 214 Arabian Oasis Floral Frutal Eau de Parfum 75ml",categoria:"Masculino",preco:204.89,status:"disponivel"},
+  {sku:"85645",marca:"Botica 214",nome:"Botica 214 Arabian Oasis Fougère Ambarado Eau de Parfum 90ml",categoria:"Masculino",preco:204.89,status:"disponivel"},
   {sku:"87293",marca:"Club 6",nome:"Club 6 Desodorante Colônia 95ml",categoria:"Masculino",preco:124.90,status:"disponivel"},
-  {sku:"88757",marca:"Coffee Man",nome:"Coffee Man Spicy Oriental Especiado Desodorante Colônia 100ml",categoria:"Masculino",preco:199.90,status:"disponivel"},
+  {sku:"87300",marca:"Club 6",nome:"Club 6 Desodorante Colônia Fever 95ml",categoria:"Masculino",preco:129.90,status:"disponivel"},
+  {sku:"81330",marca:"Coffee",nome:"Coffee Man Addictive Oriental Aromático Desodorante Colônia 100ml",categoria:"Masculino",preco:179.90,status:"disponivel"},
+  {sku:"88757",marca:"Coffee",nome:"Coffee Man Spicy Oriental Especiado Desodorante Colônia 100ml",categoria:"Masculino",preco:199.90,status:"disponivel"},
+  {sku:"94053",marca:"Eudora",nome:"Eudora H Ready Desodorante Colônia 100ml",categoria:"Masculino",preco:99.90,status:"disponivel"},
+  {sku:"53138",marca:"Imensi",nome:"Imensi Infinite Desodorante Colônia 100ml",categoria:"Masculino",preco:129.90,status:"disponivel"},
   {sku:"84400",marca:"Malbec",nome:"Malbec Bleu Desodorante Colônia 100ml",categoria:"Masculino",preco:203.89,status:"disponivel"},
   {sku:"90513",marca:"Malbec",nome:"Malbec Desodorante Colônia 100ml",categoria:"Masculino",preco:199.89,status:"disponivel"},
   {sku:"55357",marca:"Malbec",nome:"Malbec Eau de Parfum 90ml",categoria:"Masculino",preco:237.89,status:"disponivel"},
   {sku:"84385",marca:"Malbec",nome:"Malbec Signature Eau de Parfum 90ml",categoria:"Masculino",preco:339.90,status:"disponivel"},
+  {sku:"89816",marca:"The Blend",nome:"The Blend Bourbon Eau de Parfum 100ml",categoria:"Masculino",preco:379.90,status:"disponivel"},
+  {sku:"47949",marca:"The Blend",nome:"The Blend Eau de Parfum 100ml",categoria:"Masculino",preco:339.90,status:"disponivel"},
+  {sku:"92219",marca:"Volpe",nome:"Volpe Desodorante Colônia 100ml",categoria:"Masculino",preco:144.90,status:"disponivel"},
+  {sku:"88295",marca:"Zaad",nome:"Zaad Infinity Eau de Parfum 95ml",categoria:"Masculino",preco:349.90,status:"disponivel"},
+  {sku:"50112",marca:"Eudora",nome:"Eudora H Refresh Desodorante Colônia 100ml",categoria:"Masculino",preco:99.90,status:"ultimas"},
   {sku:"87842",marca:"The Blend",nome:"The Blend Amber Saffron Eau de Parfum 100ml",categoria:"Masculino",preco:329.91,status:"ultimas"},
   {sku:"47951",marca:"Zaad",nome:"Zaad Mondo Eau de Parfum 95ml",categoria:"Masculino",preco:279.89,status:"ultimas"},
-  {sku:"10000652",marca:"Siàge",nome:"Combo Siàge Mini",categoria:"Cabelos",preco:49.97,status:"disponivel"},
-  {sku:"10000653",marca:"Siàge",nome:"Combo Siàge Mini 02",categoria:"Cabelos",preco:75.96,status:"disponivel"},
-  {sku:"10000654",marca:"Siàge",nome:"Combo Siàge Mini 03",categoria:"Cabelos",preco:43.97,status:"disponivel"},
+  {sku:"53430",marca:"Siàge",nome:"Condicionador Siàge Cauterização Dos Fios 200ml",categoria:"Cabelos",preco:42.90,status:"disponivel"},
+  {sku:"30302",marca:"Siàge",nome:"Condicionador Siàge Hidratação Micelar 200ml",categoria:"Cabelos",preco:52.99,status:"disponivel"},
   {sku:"95564",marca:"Siàge",nome:"Condicionador Siàge Nutri Acid.Complex Mini 30ml",categoria:"Cabelos",preco:15.99,status:"disponivel"},
   {sku:"95166",marca:"Hadiya",nome:"Hair Mist Spray Perfumado para Cabelos Hadiya 50ml",categoria:"Cabelos",preco:129.90,status:"disponivel"},
+  {sku:"51750",marca:"Siàge",nome:"Leave-In Capilar Siàge Cauterização Dos Lisos 100ml",categoria:"Cabelos",preco:39.90,status:"disponivel"},
   {sku:"95566",marca:"Siàge",nome:"Máscara Balm Preenchedora Siàge Resgate Imediato Mini 30ml",categoria:"Cabelos",preco:19.99,status:"disponivel"},
+  {sku:"53433",marca:"Siàge",nome:"Máscara Capilar Siàge Cauterização Dos Fios 250g",categoria:"Cabelos",preco:59.90,status:"disponivel"},
+  {sku:"55488",marca:"Siàge",nome:"Shampoo Siàge Anti Oleosidade Micelar 250ml",categoria:"Cabelos",preco:49.99,status:"disponivel"},
+  {sku:"53428",marca:"Siàge",nome:"Shampoo Siàge Cauterização Dos Fios 250ml",categoria:"Cabelos",preco:39.90,status:"disponivel"},
   {sku:"95563",marca:"Siàge",nome:"Shampoo Siàge Nutri Acid.Complex Mini 30ml",categoria:"Cabelos",preco:13.99,status:"disponivel"},
   {sku:"90502",marca:"Lily",nome:"Óleo Elixir Acetinado Capilar Lily 50ml",categoria:"Cabelos",preco:109.90,status:"disponivel"},
+  {sku:"88641",marca:"Siàge",nome:"Óleo em Creme Siàge Nutri Acid.Complex 30ml",categoria:"Cabelos",preco:25.99,status:"disponivel"},
+  {sku:"48634",marca:"Dream",nome:"Body Splash Desodorante Colônia Dream Amor No Ar 200ml",categoria:"Corpo & Banho",preco:95.90,status:"disponivel"},
+  {sku:"76621",marca:"Dream",nome:"Body Splash Desodorante Colônia Dream Céu de Baunilha 200ml",categoria:"Corpo & Banho",preco:95.90,status:"disponivel"},
+  {sku:"47908",marca:"Dream",nome:"Body Splash Desodorante Colônia Dream Viagem Encantada 200ml",categoria:"Corpo & Banho",preco:95.90,status:"disponivel"},
   {sku:"90981",marca:"Nativa Spa",nome:"Body Splash Desodorante Colônia Nativa Spa Ameixa Intensa 200ml",categoria:"Corpo & Banho",preco:84.90,status:"disponivel"},
+  {sku:"82052",marca:"Nativa Spa",nome:"Body Splash Desodorante Colônia Nativa Spa Jasmim Sambac 200ml",categoria:"Corpo & Banho",preco:87.90,status:"disponivel"},
+  {sku:"87272",marca:"Nativa Spa",nome:"Body Splash Desodorante Colônia Nativa Spa Uva Merlot 200ml",categoria:"Corpo & Banho",preco:87.90,status:"disponivel"},
   {sku:"86369",marca:"Nativa Spa",nome:"Body Splash Desodorante Nativa Spa Orquídea Lumière 200ml",categoria:"Corpo & Banho",preco:87.90,status:"disponivel"},
   {sku:"90984",marca:"Instance",nome:"Creme Desodorante Hidratante Corporal Instance Pink Pitaya 400ml",categoria:"Corpo & Banho",preco:44.90,status:"disponivel"},
   {sku:"57043",marca:"Cuide-se Bem",nome:"Creme Hidratante Deslizante para Lâmina Cuide-se Bem Doçura Na Pessegura 200ml",categoria:"Corpo & Banho",preco:56.90,status:"disponivel"},
@@ -289,12 +359,12 @@ const PRODUTOS = [
   {sku:"88415",marca:"Cuide-se Bem",nome:"Sabonete em Mousse Cuide-se Bem Suspiros de Amor 150ml",categoria:"Corpo & Banho",preco:55.90,status:"disponivel"},
   {sku:"51165",marca:"Cuide-se Bem",nome:"Sabonetes Cuide-se Bem Rosa e Algodão 4x80g Cada",categoria:"Corpo & Banho",preco:38.90,status:"disponivel"},
   {sku:"50882",marca:"Cuide-se Bem",nome:"Sabonetes em Barra Cuide-se Boa Noite 4x80g",categoria:"Corpo & Banho",preco:38.90,status:"ultimas"},
+  {sku:"53847",marca:"Make B.",nome:"Pincel Duo para Olhos Make B.",categoria:"Maquiagem",preco:37.90,status:"disponivel"},
   {sku:"86166",marca:"Make B.",nome:"Balm Labial Noturno Make B. Lip Chronology Night Mask 9g",categoria:"Maquiagem",preco:74.90,status:"ultimas"},
   {sku:"50704",marca:"Make B.",nome:"Blush em Pó Mate Berry Make B. 5,5g",categoria:"Maquiagem",preco:89.90,status:"ultimas"},
   {sku:"71500",marca:"Make B.",nome:"Lápis Retrátil para Olhos Marrom Make B.",categoria:"Maquiagem",preco:69.90,status:"ultimas"},
   {sku:"88520",marca:"Make B.",nome:"Make B. Batom Cremoso Watermelon 3,6g",categoria:"Maquiagem",preco:64.90,status:"ultimas"},
-  {sku:"56837",marca:"Make B.",nome:"Nécessaire Preta com Alça Make B.",categoria:"Maquiagem",preco:79.90,status:"ultimas"},
-  {sku:"53847",marca:"Make B.",nome:"Pincel Duo para Olhos Make B.",categoria:"Maquiagem",preco:37.90,status:"disponivel"}
+  {sku:"56837",marca:"Make B.",nome:"Nécessaire Preta com Alça Make B.",categoria:"Maquiagem",preco:79.90,status:"ultimas"}
 ];
 
 var filtroCat = "Todos";
